@@ -1,0 +1,19 @@
+$bog_chatmvp_app $mol_page
+	title @ \Чат
+	chat? \
+	body /
+		<= Messages $mol_list
+			rows <= message_rows /
+	foot /
+		<= Draft $mol_string
+			hint @ \Сообщение
+			value? <=> draft? \
+			submit? <=> send? null
+		<= Send $mol_button_major
+			title @ \Отправить
+			click? <=> send? null
+	Message* $mol_text
+		text <= message_text* \
+	Start $mol_button_major
+		title @ \Новый чат
+		click? <=> start? null
